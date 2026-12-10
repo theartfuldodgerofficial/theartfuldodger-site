@@ -114,6 +114,37 @@ a { color: inherit; }
   text-shadow: 0 0 60px rgba(0, 229, 255, 0.25);
   margin-bottom: 28px;
 }
+/* Hero title animation, phase 2 — idle shimmer: a slow cyan light sweeps
+   across the lettering every ~7s. Flat stops match --ink exactly, so the
+   name looks unchanged while the band is off-screen. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title {
+    background: linear-gradient(100deg, var(--ink) 42%, #aef7ff 50%, var(--ink) 58%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: title-shimmer 7s ease-in-out infinite;
+  }
+}
+@keyframes title-shimmer {
+  0%, 55% { background-position: 0% 0; }
+  85%, 100% { background-position: 100% 0; }
+}
+/* Hero title animation, phase 1 — boot-up: letters fade/slide in one by
+   one on load, ~1s total. JS splits the title into .boot-letter spans
+   (no-JS: the name stays plain readable text). Transform/opacity only,
+   so the hero never shifts layout while letters arrive. */
+.hero-title .boot-letter {
+  display: inline-block;
+  opacity: 1;
+  animation: title-boot 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+  animation-delay: var(--boot-delay, 0s);
+}
+@keyframes title-boot {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
 /* Glitch */
 .glitch { position: relative; display: inline-block; }
 .glitch::before, .glitch::after {
@@ -145,6 +176,14 @@ a { color: inherit; }
 @keyframes emblem-glow {
   0%, 100% { filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.25)); }
   50% { filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.45)); }
+}
+/* Hero portrait — the Dodger's profile picture, large, below the name.
+   Square (no circular crop), thin cyan ring border echoing the emblem. */
+.hero-portrait { margin: 0 auto 38px; width: min(520px, 86vw); }
+.hero-portrait img {
+  display: block; width: 100%; height: auto;
+  border: 2px solid rgba(0, 229, 255, 0.55); border-radius: 18px;
+  box-shadow: 0 0 44px rgba(0, 229, 255, 0.22), 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 .hero-sub { font-size: clamp(18px, 2.4vw, 24px); color: var(--ink-dim); font-weight: 300; margin-bottom: 38px; }
 .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
@@ -562,6 +601,8 @@ body.konami .hero-title { text-shadow: 0 0 60px rgba(255, 45, 120, 0.35); }
 @media (prefers-reduced-motion: reduce) {
   .t-play .t-eq i { animation: none; }
   .hero-emblem { animation: none; }
+  .hero-title { animation: none; }
+  .hero-title .boot-letter { animation: none; opacity: 1; transform: none; filter: none; }
   .scroll-progress { display: none; }
 }
 
