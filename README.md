@@ -1,58 +1,56 @@
 # The Artful Dodger — Portfolio Site
 
-Static GitHub Pages site for The Artful Dodger — dark drum & bass and techno.
+Static GitHub Pages site for The Artful Dodger — anonymous electronic music.
+Dark drum & bass, techno, experimental IDM. No face. No name. Just the work.
+
+Live: https://theartfuldodgerofficial.github.io/theartfuldodger-site/
 
 ## Files
 
 | File | What |
 |---|---|
-| `index.html` | The whole site: hero, releases, timeline, about, links |
-| `styles.css` | Dark/neon styling, responsive |
-| `script.js` | Canvas spectrum visualizer, glitch bursts, scroll reveals, mobile nav |
-| `assets/tuff-old-bird.jpg` | Real "Tuff Old Bird" single cover (resized from the 3000×3000 master) |
+| `index.html` | The whole site: hero, Listen, Dead Reckoning, manifesto, Watch, timeline, About, Press, signup, links |
+| `styles.css` | Dark/neon design system — one cyan accent, 1px borders, grain, responsive |
+| `script.js` | Canvas spectrum visualizer, sticky player + interactive tracklist, glitch bursts, scroll reveals, custom cursor, Konami mode, easter eggs |
+| `transmission.html` | Hidden easter-egg page (not in nav — found via console / typing "silence") |
+| `assets/` | Cover art + masked avatar (JPG) |
+| `audio/` | The 5 tracks that play on the page (MP3, ~23 MB total) |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
-No build step. Pure HTML/CSS/JS + Google Fonts CDN.
+No build step. Pure HTML/CSS/JS + Google Fonts CDN. Free only.
 
-## Deploy to GitHub Pages
+## The player
 
-1. Create the repo (keep it **public** — GitHub Pages on free accounts needs a public repo for the free tier; or keep private if Pages is enabled for the org):
-   - Suggested name: `theartfuldodgerofficial/theartfuldodger-site`
-2. Push these files to `main`.
-3. Repo → **Settings → Pages** → Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)`.
-4. Site goes live at `https://<user>.github.io/<repo>/`.
+Five Dead Reckoning tracks play right on the page through a native
+`<audio>` player wired to the hero canvas visualizer — tap a tracklist row
+or the hero's "Play Silence" button. No autoplay anywhere; audio only
+starts on a visitor tap. The other five tracks link out to Bandcamp.
 
-## Custom domain (CNAME-ready)
+Playable on-page: Four-Oh-Four, Misdirection, Kill Switch, Hear My Call,
+Silence. Files live in `audio/` — do not re-download; the released mixes
+are the source of truth.
 
-To use a custom domain later (e.g. `theartfuldodger.com`):
+## Deploy
 
-1. Create a file named `CNAME` in the repo root containing **only** the domain, e.g.:
-   ```
-   theartfuldodger.com
-   ```
-2. At your DNS provider, add:
-   - `A` records pointing to GitHub Pages IPs (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) for the apex domain, **or**
-   - a `CNAME` record for `www` → `<user>.github.io`
-3. In repo **Settings → Pages**, enter the domain and check **Enforce HTTPS** once DNS propagates.
+This repo is the working copy. The site is deployed from GitHub via the
+Contents API (one commit per file) — see the deploy helper in the move
+folder. Do not push directly from here without checking the deploy notes.
 
-(No CNAME file is committed yet on purpose — committing one with a placeholder domain would hijack the Pages URL.)
-
-## Enabling the Bandcamp player embed
-
-Bandcamp's oEmbed API is deprecated, so the playable widget needs the numeric
-album ID from the Share dialog:
-
-1. Open https://theartfuldodger1.bandcamp.com
-2. Under the album, click **Share / Embed** → **Embed this album**
-3. In the embed code, find `album=NNNNNN` — that's the ID
-4. In `index.html`, find the commented-out `<iframe class="bc-embed" …>` block,
-   replace `ALBUM_ID_HERE` with the number, and remove the surrounding `<!--` `-->`
-5. Commit + push. The player appears above the "Stream / Buy" button.
+After an API deploy, reset this clone (`git fetch && git reset --hard
+origin/main`) — the API commits replace local history.
 
 ## Updating for new releases
 
-- **Tuff Old Bird (release date TBD):** after release, add Bandcamp/Spotify/Apple Music
-  links to its card (currently "Upcoming"). Artwork is already in place.
-- **George E. Ackerman single:** swap the placeholder cover for the final art and
-  flip the tag to `Album`/`Single` when it's out.
-- New entries go in the timeline under "Next".
+- New tracks: add the MP3 to `audio/`, add a `playable` row to the
+  tracklist in `index.html` (`data-audio`, `data-title`, `data-num`),
+  and update the JSON-LD `MusicAlbum` track list in `<head>`.
+- New releases: add a card to the releases grid, update the hero drop
+  line, the timeline, and the "Latest" spotlight. Remove the old release
+  from the top when a newer one lands — a stale site does more harm than
+  no site.
+- The Bandcamp embed in the Listen section is the Metastability album
+  (album=1443651471). If Dead Reckoning becomes a Bandcamp album, swap
+  the embed ID and the section copy.
+- Mailing list: a one-click signup form is the one missing piece — it
+  needs a free Buttondown account before the `#signup` section can use a
+  real form action. Until then it uses a prefilled email join.
