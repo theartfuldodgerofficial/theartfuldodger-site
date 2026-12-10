@@ -104,13 +104,42 @@
     requestAnimationFrame(draw);
   }
 
-  /* ---------- Hero glitch bursts ---------- */
+  /* ---------- Hero title boot-up (phase 1) ---------- */
+  /* Splits the hero name into per-letter spans so they can arrive one by
+     one on load (~1s total). Text nodes only — the <br> stays untouched,
+     spaces stay plain spaces. No-JS or reduced-motion: the name stays
+     plain readable text, nothing is hidden. */
+  var heroTitle = document.querySelector('.hero-title');
+  if (heroTitle && !reduceMotion) {
+    var letterIndex = 0;
+    Array.prototype.slice.call(heroTitle.childNodes).forEach(function (node) {
+      if (node.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      node.textContent.split('').forEach(function (ch) {
+        if (ch === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
+        var span = document.createElement('span');
+        span.className = 'boot-letter';
+        span.textContent = ch;
+        span.style.setProperty('--boot-delay', (letterIndex * 0.045) + 's');
+        letterIndex++;
+        frag.appendChild(span);
+      });
+      heroTitle.replaceChild(frag, node);
+    });
+  }
+
+  /* ---------- Hero glitch bursts (phase 3: interaction only) ---------- */
+  /* Was an automatic 4.2s interval; now fires only when the visitor hovers
+     or taps the name — never on its own. */
   var title = document.querySelector('.glitch');
   if (title && !reduceMotion) {
-    setInterval(function () {
+    var fireGlitch = function () {
+      if (title.classList.contains('glitching')) return;
       title.classList.add('glitching');
       setTimeout(function () { title.classList.remove('glitching'); }, 480);
-    }, 4200);
+    };
+    title.addEventListener('mouseenter', fireGlitch);
+    title.addEventListener('click', fireGlitch);
   }
 
   /* ---------- Reveal on scroll ---------- */
