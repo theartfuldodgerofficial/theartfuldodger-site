@@ -60,6 +60,11 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
@@ -132,18 +137,19 @@
           </div>
           <h3>Dead Reckoning</h3>
           <p class="release-desc">Counting steps through a city that stopped making sense. Miss Direction leads the way &mdash; the wrong way, on purpose. The Portal opens. The Kill Switch waits. The siren calls. And in the end, the forest takes it all back. Silence.</p>
-          <ol class="tracklist">
-            <li><span class="t-num">01</span><span class="t-name">Counting Steps</span><span class="t-time"></span></li>
-            <li><span class="t-num">02</span><span class="t-name">The Wrong Way In — Miss Direction</span><span class="t-time"></span></li>
-            <li><span class="t-num">03</span><span class="t-name">The Portal</span><span class="t-time">2:31</span></li>
-            <li><span class="t-num">04</span><span class="t-name">IDENTITY</span><span class="t-time"></span></li>
-            <li><span class="t-num">05</span><span class="t-name">Four-Oh-Four — spatial / binaural mix</span><span class="t-time">2:55</span></li>
-            <li><span class="t-num">06</span><span class="t-name">Misdirection — Miss Direction&rsquo;s anthem</span><span class="t-time">1:37</span></li>
-            <li><span class="t-num">07</span><span class="t-name">Tiger Rag — techno fusion</span><span class="t-time">2:21</span></li>
-            <li><span class="t-num">08</span><span class="t-name">That&rsquo;s When I Reach for the Kill Switch</span><span class="t-time">3:06</span></li>
-            <li><span class="t-num">09</span><span class="t-name">Hear My Call — Miss Direction, the siren</span><span class="t-time">3:14</span></li>
-            <li><span class="t-num">10</span><span class="t-name">Silence — spoken word, experimental IDM, spatial mix</span><span class="t-time">2:06</span></li>
+          <ol class="tracklist" id="tracklist">
+            <li data-num="01" data-title="Counting Steps"><span class="t-num">01</span><span class="t-name">Counting Steps</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a></li>
+            <li data-num="02" data-title="The Wrong Way In — Miss Direction"><span class="t-num">02</span><span class="t-name">The Wrong Way In — Miss Direction</span><span class="t-soon">Coming soon</span></li>
+            <li data-num="03" data-title="The Portal"><span class="t-num">03</span><span class="t-name">The Portal</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a><span class="t-time">2:31</span></li>
+            <li data-num="04" data-title="IDENTITY"><span class="t-num">04</span><span class="t-name">IDENTITY</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a></li>
+            <li class="playable" data-num="05" data-title="Four-Oh-Four" data-audio="audio/05-four-oh-four.mp3" tabindex="0" role="button" aria-label="Play Four-Oh-Four"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">05</span><span class="t-name">Four-Oh-Four — spatial / binaural mix</span><span class="t-time">2:55</span></li>
+            <li class="playable" data-num="06" data-title="Misdirection" data-audio="audio/06-misdirection.mp3" tabindex="0" role="button" aria-label="Play Misdirection"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">06</span><span class="t-name">Misdirection — Miss Direction&rsquo;s anthem</span><span class="t-time">1:37</span></li>
+            <li data-num="07" data-title="Tiger Rag"><span class="t-num">07</span><span class="t-name">Tiger Rag — techno fusion</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a><span class="t-time">2:21</span></li>
+            <li class="playable" data-num="08" data-title="That&rsquo;s When I Reach for the Kill Switch" data-audio="audio/08-kill-switch.mp3" tabindex="0" role="button" aria-label="Play That&rsquo;s When I Reach for the Kill Switch"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">08</span><span class="t-name">That&rsquo;s When I Reach for the Kill Switch</span><span class="t-time">3:06</span></li>
+            <li class="playable" data-num="09" data-title="Hear My Call" data-audio="audio/09-hear-my-call.mp3" tabindex="0" role="button" aria-label="Play Hear My Call"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">09</span><span class="t-name">Hear My Call — Miss Direction, the siren</span><span class="t-time">3:14</span></li>
+            <li class="playable" data-num="10" data-title="Silence" data-audio="audio/10-silence.mp3" tabindex="0" role="button" aria-label="Play Silence"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">10</span><span class="t-name">Silence — spoken word, experimental IDM, spatial mix</span><span class="t-time">2:06</span></li>
           </ol>
+          <p class="tracklist-note">Five tracks play right here — tap a row. The rest stream on Bandcamp and SoundCloud while their on-page mixes land.</p>
           <div class="release-actions">
             <a class="btn btn-primary" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Full album on Bandcamp ↗</a>
             <a class="btn btn-ghost" href="https://soundcloud.com/theartfuldodgerofficial" target="_blank" rel="noopener">SoundCloud ↗</a>
@@ -453,6 +459,25 @@
     <span class="footer-right">Dead Reckoning &middot; Silence is the sound of the forest taking it all back</span>
   </div>
 </footer>
+
+<!-- ============ STICKY PLAYER ============ -->
+<div class="player" id="player" hidden>
+  <canvas id="playerSpectrum" width="120" height="36" aria-hidden="true"></canvas>
+  <button class="player-btn" id="playerPrev" aria-label="Previous track">⏮</button>
+  <button class="player-btn player-play" id="playerPlay" aria-label="Play or pause">▶</button>
+  <button class="player-btn" id="playerNext" aria-label="Next track">⏭</button>
+  <div class="player-meta">
+    <span class="player-title" id="playerTitle">—</span>
+    <span class="player-sub" id="playerSub">Dead Reckoning · The Artful Dodger</span>
+  </div>
+  <div class="player-seek">
+    <input type="range" id="playerSeek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <span class="player-time" id="playerTime">0:00 / 0:00</span>
+  </div>
+  <button class="player-btn player-close" id="playerClose" aria-label="Close player">✕</button>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Back to top" hidden>↑</button>
 
 <script src="script.js"></script>
 </body>
