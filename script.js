@@ -199,13 +199,14 @@
   }
 
   /* ---------- Sticky player + interactive tracklist ---------- */
-  var trackRows = Array.prototype.slice.call(document.querySelectorAll('#tracklist li.playable'));
+  var trackRows = Array.prototype.slice.call(document.querySelectorAll('.tracklist li.playable'));
   var playlist = trackRows.map(function (row) {
     return {
       row: row,
       src: row.getAttribute('data-audio'),
       title: row.getAttribute('data-title'),
-      num: row.getAttribute('data-num')
+      num: row.getAttribute('data-num'),
+      sub: row.getAttribute('data-sub')
     };
   });
   var playerBar = document.getElementById('player');
@@ -285,7 +286,7 @@
     if (audioState.ctx && audioState.ctx.state === 'suspended') audioState.ctx.resume();
     if (audio.getAttribute('src') !== t.src) audio.src = t.src;
     if (playerTitle) playerTitle.textContent = t.title;
-    if (playerSub) playerSub.textContent = 'Dead Reckoning · Track ' + t.num + ' · The Artful Dodger';
+    if (playerSub) playerSub.textContent = t.sub || ('Dead Reckoning · Track ' + t.num + ' · The Artful Dodger');
     showPlayer();
     setRowState();
     updateTitle();
