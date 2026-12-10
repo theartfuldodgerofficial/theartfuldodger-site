@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRANSMISSION 0010 — The Artful Dodger</title>
+<meta name="description" content="A transmission from The Artful Dodger. No face. No name. Just the work.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tx { min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: left; }
+  .tx-inner { max-width: 640px; padding: 120px 24px 80px; font-family: var(--font-mono); }
+  .tx-kicker { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); margin-bottom: 28px; }
+  .tx-line { font-size: 15px; line-height: 2.1; color: var(--ink-dim); margin-bottom: 8px; }
+  .tx-line b { color: var(--ink); font-weight: 500; }
+  .tx-line .hot { color: var(--magenta); }
+  .tx-cursor { display: inline-block; width: 9px; height: 16px; background: var(--cyan); vertical-align: -2px; animation: txblink 1s steps(2) infinite; }
+  @keyframes txblink { 50% { opacity: 0; } }
+  .tx-back { display: inline-block; margin-top: 36px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); text-decoration: none; }
+  .tx-back:hover { color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="tx">
+  <div class="tx-inner">
+    <p class="tx-kicker">Transmission 0010 // Dead Reckoning</p>
+    <p class="tx-line">You found the back door. Good.</p>
+    <p class="tx-line">There is no face behind the mask. <b>There never was.</b></p>
+    <p class="tx-line">Ten tracks. One wrong turn after another.</p>
+    <p class="tx-line">Counting steps. The wrong way in. The portal. Identity.</p>
+    <p class="tx-line">Four-oh-four. Misdirection. Tiger rag. <span class="hot">Kill switch.</span></p>
+    <p class="tx-line">Hear my call. Then silence.</p>
+    <p class="tx-line">The forest takes it all back.</p>
+    <p class="tx-line"><b>No face. No name. Just the work.</b> <span class="tx-cursor" aria-hidden="true"></span></p>
+    <a class="tx-back" href="index.html">← Back to the site</a>
+  </div>
+</main>
+</body>
+</html>
