@@ -381,3 +381,164 @@ section[id] { scroll-margin-top: 84px; }
 @media (max-width: 900px) {
   .press-grid { grid-template-columns: 1fr; }
 }
+
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  background: var(--cyan); transform-origin: 0 50%; transform: scaleX(0);
+  z-index: 1500; pointer-events: none;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
+}
+
+/* ============ CUSTOM CURSOR (desktop, fine pointer only) ============ */
+.cursor-dot, .cursor-ring { display: none; }
+.has-cursor .cursor-dot, .has-cursor .cursor-ring {
+  display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 3000;
+  border-radius: 50%; transform: translate(-50%, -50%);
+}
+.has-cursor .cursor-dot { width: 6px; height: 6px; background: var(--cyan); }
+.has-cursor .cursor-ring {
+  width: 34px; height: 34px; border: 1px solid rgba(0, 229, 255, 0.65);
+  transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.has-cursor .cursor-ring.grow {
+  width: 52px; height: 52px; border-color: var(--cyan);
+  background: rgba(0, 229, 255, 0.08);
+}
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor input, .has-cursor [role="button"] { cursor: none; }
+
+/* ============ TOAST (easter egg feedback) ============ */
+.toast {
+  position: fixed; bottom: 92px; left: 50%; transform: translate(-50%, 16px);
+  z-index: 2500; pointer-events: none;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cyan); background: rgba(8, 8, 11, 0.92); border: 1px solid var(--cyan);
+  padding: 12px 20px; border-radius: 3px; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ INTERACTIVE TRACKLIST ============ */
+.tracklist li.playable { cursor: pointer; grid-template-columns: 30px 34px 1fr auto; }
+.tracklist li.playable:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.tracklist li.playing { background: rgba(0, 229, 255, 0.07); border-bottom-color: rgba(0, 229, 255, 0.5); }
+.tracklist li.playing .t-name { color: var(--cyan); }
+.tracklist li.playing .t-num { color: var(--cyan); }
+.t-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; flex: none;
+  border: 1px solid var(--ink-faint); border-radius: 50%;
+  color: var(--ink-dim); font-size: 10px; line-height: 1;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+li.playable:hover .t-play { border-color: var(--cyan); color: var(--cyan); }
+li.playing .t-play { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 229, 255, 0.12); }
+.t-play .t-eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
+.t-play .t-eq i {
+  display: block; width: 2px; background: var(--cyan);
+  animation: eq 0.9s ease-in-out infinite;
+}
+.t-play .t-eq i:nth-child(1) { height: 100%; animation-delay: 0s; }
+.t-play .t-eq i:nth-child(2) { height: 60%; animation-delay: 0.25s; }
+.t-play .t-eq i:nth-child(3) { height: 80%; animation-delay: 0.5s; }
+@keyframes eq { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+li.playing .t-play .t-play-icon { display: none; }
+li.playing .t-play .t-eq { display: inline-flex; }
+li.playing.paused .t-play .t-eq { display: none; }
+li.playing.paused .t-play .t-play-icon { display: inline; }
+.t-link {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em;
+  color: var(--ink-faint); text-decoration: none; white-space: nowrap;
+  transition: color 0.2s;
+}
+.t-link:hover { color: var(--cyan); }
+.t-soon {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-faint); white-space: nowrap;
+}
+.tracklist-note {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em;
+  color: var(--ink-faint); margin: -14px 0 0;
+}
+
+/* ============ STICKY PLAYER ============ */
+.player {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1200;
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 18px;
+  background: rgba(8, 8, 11, 0.92);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(0, 229, 255, 0.45);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(110%); transition: transform 0.35s ease;
+}
+.player.visible { transform: translateY(0); }
+#playerSpectrum { flex: none; width: 110px; height: 36px; opacity: 0.9; }
+.player-btn {
+  flex: none; background: none; border: 1px solid var(--line); color: var(--ink);
+  width: 38px; height: 38px; border-radius: 50%; font-size: 14px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.player-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.player-play { width: 46px; height: 46px; font-size: 17px; border-color: var(--cyan); color: var(--cyan); }
+.player-play:hover { background: rgba(0, 229, 255, 0.12); }
+.player-meta { display: flex; flex-direction: column; min-width: 0; flex: 0 1 260px; }
+.player-title {
+  font-family: var(--font-display); font-size: 17px; letter-spacing: 0.04em;
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-sub {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+  color: var(--ink-faint); text-transform: uppercase; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.player-seek { display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0; }
+.player-seek input[type="range"] {
+  flex: 1 1 auto; min-width: 0; -webkit-appearance: none; appearance: none;
+  height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); outline: none;
+}
+.player-seek input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--cyan); border: 0; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+.player-seek input[type="range"]::-moz-range-thumb {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--cyan); border: 0; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+.player-time {
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-dim);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.player-close { width: 32px; height: 32px; font-size: 12px; }
+@media (max-width: 640px) {
+  #playerSpectrum { display: none; }
+  .player-meta { flex-basis: 130px; }
+  .player-time { display: none; }
+}
+
+/* ============ BACK TO TOP ============ */
+.to-top {
+  position: fixed; right: 20px; bottom: 86px; z-index: 1100;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(8, 8, 11, 0.9); color: var(--cyan);
+  border: 1px solid rgba(0, 229, 255, 0.5); font-size: 18px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease, border-color 0.2s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); }
+
+/* ============ KONAMI / OPERATOR MODE ============ */
+body.konami { --cyan: #ff2d78; --magenta: #00e5ff; }
+body.konami .hero-title { text-shadow: 0 0 60px rgba(255, 45, 120, 0.35); }
+
+/* ============ ALBUM-AS-OBJECT TILT ============ */
+.release-featured .release-art { transform-style: preserve-3d; will-change: transform; }
+.release-featured .release-art img { will-change: transform; }
+
+/* ============ REDUCED MOTION (extended) ============ */
+@media (prefers-reduced-motion: reduce) {
+  .t-play .t-eq i { animation: none; }
+  .scroll-progress { display: none; }
+}
