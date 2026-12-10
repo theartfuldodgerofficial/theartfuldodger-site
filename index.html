@@ -70,10 +70,11 @@
 <header class="nav" id="nav">
   <a class="nav-logo" href="#top">THE&nbsp;ARTFUL&nbsp;DODGER</a>
   <nav class="nav-links">
+    <a href="#listen">Listen</a>
     <a href="#music">Dead Reckoning</a>
-    <a href="#latest">Latest</a>
-    <a href="#timeline">Timeline</a>
+    <a href="#watch">Watch</a>
     <a href="#about">About</a>
+    <a href="#press">Press</a>
     <a class="nav-cta" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Bandcamp ↗</a>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
@@ -92,8 +93,8 @@
       <h1 class="hero-title glitch" data-text="THE ARTFUL DODGER">THE ARTFUL<br>DODGER</h1>
       <p class="hero-sub">Silence is the sound of the forest taking it all back.<br>Ten tracks. One wrong turn after another.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#music">Hear Dead Reckoning</a>
-        <a class="btn btn-ghost" href="https://soundcloud.com/theartfuldodgerofficial/silence" target="_blank" rel="noopener">Silence — Track 10 ↗</a>
+        <button class="btn btn-primary" id="heroPlay" data-play-num="10" type="button">▶&nbsp; Play Silence</button>
+        <a class="btn btn-ghost" href="#music">Dead Reckoning ↓</a>
       </div>
       <p class="hero-drop"><span class="pulse-dot"></span>New — <strong>&ldquo;Silence&rdquo;</strong> is out now · Track 10 of Dead Reckoning · spoken word, experimental IDM, spatial mix</p>
     </div>
@@ -116,6 +117,7 @@
       <div class="bandcamp-wrap reveal">
         <iframe title="Metastability — The Artful Dodger (Bandcamp player)" style="border: 0; width: 100%; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1443651471/size=large/bgcol=08080b/linkcol=00e5ff/tracklist=true/transparent=true/" seamless loading="lazy"><a href="https://theartfuldodger1.bandcamp.com/album/metastability">Metastability by The Artful Dodger</a></iframe>
       </div>
+      <p class="also-on reveal"><span>Also on</span><a href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a><i>·</i><a href="https://soundcloud.com/theartfuldodgerofficial" target="_blank" rel="noopener">SoundCloud</a><i>·</i><a href="https://www.youtube.com/@theartfuldodgerofficial" target="_blank" rel="noopener">YouTube</a><i>·</i><a href="https://www.instagram.com/theartfuldodgerofficial" target="_blank" rel="noopener">Instagram</a><i>·</i><a href="https://www.threads.com/@theartfuldodgerofficial" target="_blank" rel="noopener">Threads</a><i>·</i><a href="https://www.facebook.com/theartfuldodgerofficial" target="_blank" rel="noopener">Facebook</a><i>·</i><a href="https://www.twitch.tv/theartfuldodgerofficial" target="_blank" rel="noopener">Twitch</a></p>
     </div>
   </section>
 
@@ -138,18 +140,26 @@
           <h3>Dead Reckoning</h3>
           <p class="release-desc">Counting steps through a city that stopped making sense. Miss Direction leads the way &mdash; the wrong way, on purpose. The Portal opens. The Kill Switch waits. The siren calls. And in the end, the forest takes it all back. Silence.</p>
           <ol class="tracklist" id="tracklist">
-            <li data-num="01" data-title="Counting Steps"><span class="t-num">01</span><span class="t-name">Counting Steps</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a></li>
+            <li data-num="01" data-title="Counting Steps"><span class="t-num">01</span><span class="t-name">Counting Steps</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com/track/counting-steps" target="_blank" rel="noopener">Bandcamp ↗</a></li>
             <li data-num="02" data-title="The Wrong Way In — Miss Direction"><span class="t-num">02</span><span class="t-name">The Wrong Way In — Miss Direction</span><span class="t-soon">Coming soon</span></li>
-            <li data-num="03" data-title="The Portal"><span class="t-num">03</span><span class="t-name">The Portal</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a><span class="t-time">2:31</span></li>
-            <li data-num="04" data-title="IDENTITY"><span class="t-num">04</span><span class="t-name">IDENTITY</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a></li>
+            <li data-num="03" data-title="The Portal"><span class="t-num">03</span><span class="t-name">The Portal</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com/track/the-portal" target="_blank" rel="noopener">Bandcamp ↗</a><span class="t-time">2:31</span></li>
+            <li data-num="04" data-title="IDENTITY"><span class="t-num">04</span><span class="t-name">IDENTITY</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com/track/identity" target="_blank" rel="noopener">Bandcamp ↗</a></li>
             <li class="playable" data-num="05" data-title="Four-Oh-Four" data-audio="audio/05-four-oh-four.mp3" tabindex="0" role="button" aria-label="Play Four-Oh-Four"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">05</span><span class="t-name">Four-Oh-Four — spatial / binaural mix</span><span class="t-time">2:55</span></li>
             <li class="playable" data-num="06" data-title="Misdirection" data-audio="audio/06-misdirection.mp3" tabindex="0" role="button" aria-label="Play Misdirection"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">06</span><span class="t-name">Misdirection — Miss Direction&rsquo;s anthem</span><span class="t-time">1:37</span></li>
-            <li data-num="07" data-title="Tiger Rag"><span class="t-num">07</span><span class="t-name">Tiger Rag — techno fusion</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Listen ↗</a><span class="t-time">2:21</span></li>
+            <li data-num="07" data-title="Tiger Rag"><span class="t-num">07</span><span class="t-name">Tiger Rag — techno fusion</span><a class="t-link" href="https://theartfuldodger1.bandcamp.com/track/tiger-rag-artful-dodger-remix" target="_blank" rel="noopener">Bandcamp ↗</a><span class="t-time">2:21</span></li>
             <li class="playable" data-num="08" data-title="That&rsquo;s When I Reach for the Kill Switch" data-audio="audio/08-kill-switch.mp3" tabindex="0" role="button" aria-label="Play That&rsquo;s When I Reach for the Kill Switch"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">08</span><span class="t-name">That&rsquo;s When I Reach for the Kill Switch</span><span class="t-time">3:06</span></li>
             <li class="playable" data-num="09" data-title="Hear My Call" data-audio="audio/09-hear-my-call.mp3" tabindex="0" role="button" aria-label="Play Hear My Call"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">09</span><span class="t-name">Hear My Call — Miss Direction, the siren</span><span class="t-time">3:14</span></li>
             <li class="playable" data-num="10" data-title="Silence" data-audio="audio/10-silence.mp3" tabindex="0" role="button" aria-label="Play Silence"><span class="t-play" aria-hidden="true"><span class="t-play-icon">▶</span><span class="t-eq"><i></i><i></i><i></i></span></span><span class="t-num">10</span><span class="t-name">Silence — spoken word, experimental IDM, spatial mix</span><span class="t-time">2:06</span></li>
           </ol>
           <p class="tracklist-note">Five tracks play right here — tap a row. The rest stream on Bandcamp and SoundCloud while their on-page mixes land.</p>
+          <ul class="liner-notes">
+            <li><span>Album</span><span>Dead Reckoning · 10 tracks</span></li>
+            <li><span>Sound</span><span>Dark drum &amp; bass · techno · experimental IDM</span></li>
+            <li><span>Built in</span><span>Waveform · rendered spatial through ORBIT</span></li>
+            <li><span>Voices</span><span>The Artful Dodger · Miss Direction</span></li>
+            <li><span>Label</span><span>The Artful Dodger</span></li>
+            <li><span>Credit</span><span>All music by The Artful Dodger</span></li>
+          </ul>
           <div class="release-actions">
             <a class="btn btn-primary" href="https://theartfuldodger1.bandcamp.com" target="_blank" rel="noopener">Full album on Bandcamp ↗</a>
             <a class="btn btn-ghost" href="https://soundcloud.com/theartfuldodgerofficial" target="_blank" rel="noopener">SoundCloud ↗</a>
@@ -322,13 +332,25 @@
     </div>
   </section>
 
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto" aria-label="Manifesto">
+    <div class="wrap">
+      <p class="manifesto-line reveal">Counting steps through a city that stopped making sense.</p>
+      <p class="manifesto-sub reveal">The wrong way is the only way in.</p>
+    </div>
+  </section>
+
   <!-- ============ WATCH ============ -->
   <section class="section" id="watch">
     <div class="wrap">
       <p class="section-kicker reveal">Watch</p>
       <h2 class="section-title reveal">Kill Switch — the video</h2>
       <div class="video-wrap reveal">
-        <iframe src="https://www.youtube.com/embed/zOxAOzb5ZFI" title="That&rsquo;s When I Reach for the Kill Switch — The Artful Dodger (official music video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        <button class="video-facade" id="videoFacade" type="button" data-video="zOxAOzb5ZFI" aria-label="Play the Kill Switch official music video">
+          <span class="video-facade-art" aria-hidden="true"><span class="video-facade-title">KILL SWITCH</span><span class="video-facade-sub">OFFICIAL MUSIC VIDEO · 3:06</span></span>
+          <span class="video-facade-play" aria-hidden="true">▶</span>
+          <span class="video-facade-hint">Tap to play — loads YouTube</span>
+        </button>
       </div>
       <p class="watch-sub reveal">Techno punk fusion. The official music video for Dead Reckoning Track 8 — watch it here, or on YouTube, Facebook, Threads, and Instagram.</p>
       <div class="release-actions reveal">
@@ -426,7 +448,15 @@
         </div>
         <div class="press-card reveal">
           <h3>Artwork</h3>
-          <p>Album and single art is the portrait. Download the covers from the releases above — Silence, Metastability, and the Dead Reckoning singles. No press photos of a person exist, by design.</p>
+          <p>Album and single art is the portrait. Download the covers — no press photos of a person exist, by design.</p>
+          <ul class="press-links">
+            <li><a href="assets/silence-cover.jpg" download>Silence — cover art ↓</a></li>
+            <li><a href="assets/metastability-cover.jpg" download>Metastability — cover art ↓</a></li>
+            <li><a href="assets/tuff-old-bird.jpg" download>Tuff Old Bird — cover art ↓</a></li>
+            <li><a href="assets/fugue-state.jpg" download>Fugue State — cover art ↓</a></li>
+            <li><a href="assets/rising-edge.jpg" download>Rising Edge — cover art ↓</a></li>
+            <li><a href="assets/masked-avatar.jpg" download>The mask — avatar ↓</a></li>
+          </ul>
         </div>
         <div class="press-card reveal">
           <h3>Contact</h3>
@@ -436,6 +466,17 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ STAY IN THE LOOP ============ -->
+  <section class="section" id="signup">
+    <div class="wrap signup-inner reveal">
+      <p class="section-kicker">Stay in the loop</p>
+      <h2 class="section-title">First to hear it.</h2>
+      <p class="signup-sub">Early listens, first notice of the next release, and word when shows happen — straight from the Dodger, no noise. A one-click signup form lands here soon; until then, one email joins the list.</p>
+      <a class="btn btn-primary btn-big" href="mailto:theartfuldodgerofficial@gmail.com?subject=Add%20me%20to%20the%20list&body=Add%20me%20to%20The%20Artful%20Dodger%20list%20—%20early%20listens%20and%20first%20notice%20of%20new%20releases.">Join the list ✉</a>
+      <p class="signup-note">No spam, no selling your address, no face. Unsubscribe any time — just say so.</p>
     </div>
   </section>
 
