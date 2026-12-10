@@ -131,6 +131,20 @@ a { color: inherit; }
   0% { clip-path: inset(72% 0 8% 0); } 50% { clip-path: inset(18% 0 66% 0); }
   100% { clip-path: inset(48% 0 32% 0); }
 }
+/* Hero emblem — the Dodger's ringed circuit badge, above the name.
+   Slow rotation + gentle glow pulse. CSS only, no JS. */
+.hero-emblem {
+  display: block;
+  width: clamp(72px, 11vw, 108px);
+  height: auto;
+  margin: 0 auto 22px;
+  animation: emblem-spin 28s linear infinite, emblem-glow 6s ease-in-out infinite;
+}
+@keyframes emblem-spin { to { transform: rotate(360deg); } }
+@keyframes emblem-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.25)); }
+  50% { filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.45)); }
+}
 .hero-sub { font-size: clamp(18px, 2.4vw, 24px); color: var(--ink-dim); font-weight: 300; margin-bottom: 38px; }
 .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
 .hero-drop {
@@ -546,6 +560,7 @@ body.konami .hero-title { text-shadow: 0 0 60px rgba(255, 45, 120, 0.35); }
 /* ============ REDUCED MOTION (extended) ============ */
 @media (prefers-reduced-motion: reduce) {
   .t-play .t-eq i { animation: none; }
+  .hero-emblem { animation: none; }
   .scroll-progress { display: none; }
 }
 
