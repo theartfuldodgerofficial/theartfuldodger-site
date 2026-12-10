@@ -28,13 +28,14 @@
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.max(48, Math.floor(W / 14));
+      /* Cap the bar count — more bars cost frames, not beauty. */
+      var n = Math.min(72, Math.max(48, Math.floor(W / 14)));
       bars = [];
       for (var i = 0; i < n; i++) {
         bars.push({ v: Math.random(), target: Math.random(), speed: 0.02 + Math.random() * 0.06, hue: Math.random() });
       }
       particles = [];
-      for (var j = 0; j < 60; j++) {
+      for (var j = 0; j < 36; j++) {
         particles.push({
           x: Math.random() * W, y: Math.random() * H,
           r: 0.6 + Math.random() * 1.8,
@@ -78,10 +79,8 @@
         var x = i * bw + bw * 0.22, w = bw * 0.56;
         var y = H - h;
         var col = bar.hue < 0.72 ? CYAN : MAG;
-        var grad = ctx.createLinearGradient(0, y, 0, H);
-        grad.addColorStop(0, 'rgba(' + col + ',0.85)');
-        grad.addColorStop(1, 'rgba(' + col + ',0.03)');
-        ctx.fillStyle = grad;
+        /* Solid fills only — no per-frame gradients (frame-budget killer). */
+        ctx.fillStyle = 'rgba(' + col + ',' + (0.25 + amp * 0.6).toFixed(3) + ')';
         ctx.fillRect(x, y, w, h);
         /* peak cap */
         ctx.fillStyle = 'rgba(' + col + ',0.9)';
@@ -329,6 +328,33 @@
     });
   });
 
+  /* Hero "Play Silence" — the one-release, one-action gesture. */
+  var heroPlay = document.getElementById('heroPlay');
+  if (heroPlay) {
+    heroPlay.addEventListener('click', function () {
+      var num = heroPlay.getAttribute('data-play-num');
+      var idx = -1;
+      playlist.forEach(function (t, i) { if (t.num === num) idx = i; });
+      if (idx < 0) idx = playlist.length - 1; /* latest first */
+      if (current === idx && !audio.paused) { audio.pause(); } else { loadTrack(idx, true); }
+    });
+  }
+
+  /* Video facade — click to load the YouTube iframe (one embed, on demand). */
+  var facade = document.getElementById('videoFacade');
+  if (facade) {
+    facade.addEventListener('click', function () {
+      var id = facade.getAttribute('data-video');
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = 'That\u2019s When I Reach for the Kill Switch \u2014 The Artful Dodger (official music video)';
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('allowfullscreen', '');
+      frame.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+      facade.replaceWith(frame);
+    });
+  }
+
   /* Mini spectrum strip inside the player bar. */
   if (miniCanvas && miniCtx && !reduceMotion) {
     (function drawMini() {
@@ -336,10 +362,12 @@
       var w = miniCanvas.width, h = miniCanvas.height;
       miniCtx.clearRect(0, 0, w, h);
       var n = 24, bw = w / n;
+      /* One analyser read per frame — never one per bar. */
+      var live = audioState.playing && audioState.analyser && audioState.freq;
+      if (live) audioState.analyser.getByteFrequencyData(audioState.freq);
       for (var i = 0; i < n; i++) {
         var v;
-        if (audioState.playing && audioState.analyser && audioState.freq) {
-          audioState.analyser.getByteFrequencyData(audioState.freq);
+        if (live) {
           v = audioState.freq[Math.floor(i / n * audioState.freq.length)] / 255;
         } else {
           v = 0.08 + 0.05 * Math.sin(Date.now() * 0.001 + i * 0.7);
@@ -435,6 +463,7 @@
   }
   var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   var konamiPos = 0;
+  var typed = '';
   document.addEventListener('keydown', function (e) {
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     konamiPos = (k === KONAMI[konamiPos]) ? konamiPos + 1 : (k === KONAMI[0] ? 1 : 0);
@@ -443,10 +472,23 @@
       var on = document.body.classList.toggle('konami');
       showToast(on ? 'TRANSMISSION // OPERATOR MODE' : 'TRANSMISSION // STANDARD MODE');
     }
+    /* Typed word: "silence" — the forest takes it all back. */
+    if (e.key.length === 1 && /[a-z]/i.test(e.key)) {
+      typed = (typed + e.key.toLowerCase()).slice(-7);
+      if (typed === 'silence') {
+        typed = '';
+        showToast('THE FOREST TAKES IT ALL BACK');
+        document.body.classList.add('quiet');
+        setTimeout(function () { document.body.classList.remove('quiet'); }, 3200);
+      }
+    } else if (e.key.length > 1) {
+      typed = '';
+    }
   });
   if (window.console) {
     console.log('%cTHE ARTFUL DODGER — no face. no name. just the work.', 'color:#00e5ff;font-family:monospace;');
     console.log('%c↑↑↓↓←→←→BA', 'color:#ff2d78;font-family:monospace;');
+    console.log('%ctype "silence" — or find /transmission.html', 'color:#6b6b76;font-family:monospace;');
   }
 
   /* ---------- Footer year ---------- */
