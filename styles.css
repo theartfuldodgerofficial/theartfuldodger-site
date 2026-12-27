@@ -714,3 +714,17 @@ body.konami .hero-title { text-shadow: 0 0 60px rgba(255, 45, 120, 0.35); }
 /* ============ OVERHAUL: "SILENCE" TYPED-WORD EGG ============ */
 body { transition: filter 1.2s ease; }
 body.quiet { filter: brightness(0.55) saturate(0.6); }
+
+/* ---- Overhaul candidate additions, December 27, 2026 ----
+   Album-as-object: a restrained tilt on featured cover art (fine pointers
+   only), and a visible keyboard focus ring on playable rows. Both honour
+   prefers-reduced-motion. Nothing else in the sheet changes. */
+@media (hover: hover) and (pointer: fine) {
+  .release-featured .release-art { perspective: 1100px; }
+  .release-featured .release-art img { transition: transform 0.6s ease; }
+  .release-featured:hover .release-art img { transform: perspective(1100px) rotateY(-3deg) scale(1.03); }
+}
+.tracklist li.playable:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .release-featured:hover .release-art img { transform: none; }
+}
